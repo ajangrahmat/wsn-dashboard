@@ -1,4 +1,4 @@
-const brokerUrl = 'ws://broker.emqx.io:8083/mqtt';
+const brokerUrl = 'wss://broker.emqx.io:8084/mqtt';
 const topicData = "/9829182917291729127/data";
 
 const client = new MQTTClient(brokerUrl);
@@ -22,5 +22,6 @@ client.onMessage = (topic, message) => {
         document.getElementById('kelembaban').innerHTML = kelembaban.toString();
     }
 };
+
 
 client.connect();

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Cloud</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600&display=swap');
+        
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f2f2f7;
+            color: #1c1c1e;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+        
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .sensor-value {
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+        
+        .sensor-unit {
+            font-size: 16px;
+            color: #8e8e93;
+            margin-left: 4px;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen p-4 max-w-md mx-auto">
+    <div class="flex flex-col space-y-6">
+        <!-- Header -->
+        <div class="flex justify-between items-center">
+            <h1 class="text-2xl font-semibold text-gray-900">IoT Dashboard</h1>
+            <div id="status" class="status-badge bg-red-100 text-red-600 flex items-center">
+                <i class="fas fa-circle-notch fa-spin mr-2"></i>
+                <span>DISCONNECTED</span>
+            </div>
+        </div>
+        
+        <!-- Gas Card -->
+        <div class="card p-6">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-gray-500 mb-1">Gas Concentration</p>
+                    <div class="flex items-end">
+                        <span id="gas" class="sensor-value">00</span>
+                        <span class="sensor-unit">ppm</span>
+                    </div>
+                </div>
+                <div class="bg-blue-100 p-3 rounded-full">
+                    <i class="fas fa-wind text-blue-500 text-xl"></i>
+                </div>
+            </div>
+            <div class="mt-4 pt-4 border-t border-gray-100">
+                <div class="flex items-center text-sm text-gray-500">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    <span>Normal range: 0-50 ppm</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Temperature Card -->
+        <div class="card p-6">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-gray-500 mb-1">Temperature</p>
+                    <div class="flex items-end">
+                        <span id="suhu" class="sensor-value">00</span>
+                        <span class="sensor-unit">°C</span>
+                    </div>
+                </div>
+                <div class="bg-orange-100 p-3 rounded-full">
+                    <i class="fas fa-temperature-high text-orange-500 text-xl"></i>
+                </div>
+            </div>
+            <div class="mt-4 pt-4 border-t border-gray-100">
+                <div class="flex items-center text-sm text-gray-500">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    <span>Normal range: 20-30°C</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Humidity Card -->
+        <div class="card p-6">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-gray-500 mb-1">Humidity</p>
+                    <div class="flex items-end">
+                        <span id="kelembaban" class="sensor-value">00</span>
+                        <span class="sensor-unit">%</span>
+                    </div>
+                </div>
+                <div class="bg-green-100 p-3 rounded-full">
+                    <i class="fas fa-tint text-green-500 text-xl"></i>
+                </div>
+            </div>
+            <div class="mt-4 pt-4 border-t border-gray-100">
+                <div class="flex items-center text-sm text-gray-500">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    <span>Normal range: 40-60%</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="text-center text-xs text-gray-400 mt-4">
+            <p>IoT Cloud Monitoring System • Last updated: <span id="last-updated">Just now</span></p>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+    <script src="mqtt-library.js"></script>
+    <script src="scripts.js"></script>
+    
+    <script>
+        // This script is just for the UI demo (time update)
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('last-updated').textContent = 
+                now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        }, 1000);
+    </script>
+</body>
+</html>
